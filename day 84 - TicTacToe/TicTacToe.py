@@ -1,4 +1,4 @@
-board_positions = {1:'_',2:'_',3:'_',4:'_',5:'_',6:'_',7:'_',8:'_',9:'_'}
+board_positions = {1:' ',2:' ',3:' ',4:' ',5:' ',6:' ',7:' ',8:' ',9:' '}
 win_condis = {1:[1,2,3],2:[4,5,6],3:[7,8,9],4:[1,4,7],5:[2,5,8],6:[3,6,9],7:[1,5,9],8:[3,5,7]}
 
 def display_board():
@@ -6,6 +6,8 @@ def display_board():
     while count != 10:
         print(f' {board_positions[count]} | {board_positions[count+1]} | {board_positions[count+2]}')
         count+=3
+        if count == 4 or count == 7:
+            print("-----------")
 
 def check_win(player):
     check = ''
@@ -36,7 +38,7 @@ def play_game():
                 try:
                     player_choice = int(input(f"{player_1} Enter the number of the position you would like to place an 'X': "))
                     if player_choice in board_positions:
-                        if board_positions[player_choice] == '_':
+                        if board_positions[player_choice] == ' ':
                             break
                         else:
                             print("That position is not available, please pick another")    
@@ -55,7 +57,7 @@ def play_game():
                 try:
                     player_choice = int(input(f"{player_2} Enter the number of the position you would like to place an 'O': "))
                     if player_choice in board_positions:
-                        if board_positions[player_choice] == '_':
+                        if board_positions[player_choice] == ' ':
                             break
                         else:
                             print("That position is not available, please pick another")   
@@ -71,7 +73,7 @@ def play_game():
             player_turn = 1
         pos_list.append(player_choice)
         if total_turns > 5:
-            board_positions[pos_list[0]] = '_'
+            board_positions[pos_list[0]] = ' '
             pos_list.pop(0)
         total_turns+=1
 
